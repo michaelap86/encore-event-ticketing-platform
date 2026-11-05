@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 247 244;
+  --surface: 255 255 255;
+  --soft: 244 238 234;
+  --ink: 30 20 24;
+  --muted: 118 104 108;
+  --line: 234 226 222;
+  --brand: 240 58 86;
+  --brand2: 255 138 61;
+  --accent: 99 102 241;
+  --ok: 16 160 110;
+  --bad: 226 52 70;
+  --shadow: 70 30 30;
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --bg: 12 10 16;
+  --surface: 23 19 29;
+  --soft: 34 28 42;
+  --ink: 247 242 245;
+  --muted: 163 152 164;
+  --line: 48 40 58;
+  --brand: 255 82 110;
+  --brand2: 255 150 66;
+  --accent: 129 140 248;
+  --ok: 52 211 153;
+  --bad: 251 113 133;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-bg text-ink font-sans antialiased;
+  background-image: radial-gradient(900px 520px at 85% -12%, rgb(var(--brand) / .14), transparent), radial-gradient(700px 440px at -10% 0%, rgb(var(--brand2) / .09), transparent);
+  background-attachment: fixed;
+}
+h1, h2, h3 { font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif; letter-spacing: -0.02em; }
+::selection { background: rgb(var(--brand) / .3); }
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--line)) transparent; }
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap cursor-pointer; }
+  .btn-primary { @apply btn text-white shadow-glow hover:brightness-110; background-image: linear-gradient(135deg, rgb(var(--brand)), rgb(var(--brand2))); }
+  .btn-soft { @apply btn bg-soft text-ink hover:bg-line; }
+  .btn-ghost { @apply btn text-muted hover:text-ink hover:bg-soft; }
+  .btn-danger { @apply btn bg-bad/10 text-bad hover:bg-bad/20; }
+  .btn-ok { @apply btn bg-ok/10 text-ok hover:bg-ok/20; }
+  .btn-lg { @apply px-6 py-3.5 text-base rounded-2xl; }
+  .btn-sm { @apply px-3 py-1.5 text-xs rounded-lg; }
+  .input { @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15; }
+  .label { @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted; }
+  .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .gradient-text { @apply bg-clip-text text-transparent; background-image: linear-gradient(120deg, rgb(var(--brand)), rgb(var(--brand2)) 60%, rgb(var(--accent))); }
+  .tbl { @apply w-full text-sm; }
+  .tbl th { @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted whitespace-nowrap; }
+  .tbl td { @apply px-4 py-3 align-middle border-t border-line whitespace-nowrap; }
+  .tbl tbody tr { @apply transition-colors hover:bg-soft/60; }
+  .glass { @apply border border-line/70 backdrop-blur-xl; background: rgb(var(--surface) / .72); }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-soft; }
+  .skeleton::after { content: ""; @apply absolute inset-0 animate-shimmer; background: linear-gradient(90deg, transparent, rgb(var(--surface) / .7), transparent); transform: translateX(-100%); }
+}
+
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-text { fill: rgb(var(--muted)); font-size: 11px; }
+.recharts-cartesian-grid line { stroke: rgb(var(--line)); }
+
+@media print {
+  header, footer, .no-print, .glass { display: none !important; }
+  body { background: #fff !important; color: #000; }
+  .card { box-shadow: none !important; break-inside: avoid; border-color: #ccc !important; }
+  main { padding: 0 !important; }
+}
